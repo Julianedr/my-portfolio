@@ -1,0 +1,129 @@
+/* ========================================
+   DISPLAY
+   ======================================== */
+
+@utility text-hero {
+  font-family: var(--font-sora);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -1px;
+
+  @media (min-width: 768px) {
+    font-size: 64px;
+    line-height: 80px;
+    letter-spacing: -2px;
+  }
+}
+
+
+/* ========================================
+   HEADINGS
+   ======================================== */
+
+@utility text-h1 {
+  font-family: var(--font-sora);
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 44px;
+  letter-spacing: -0.5px;
+
+  @media (min-width: 768px) {
+    font-size: 48px;
+    line-height: 56px;
+    letter-spacing: -1px;
+  }
+}
+
+@utility text-h2 {
+  font-family: var(--font-sora);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: -0.5px;
+
+  @media (min-width: 768px) {
+    font-size: 32px;
+    line-height: 40px;
+  }
+}
+
+@utility text-h3 {
+  font-family: var(--font-sora);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 32px;
+}
+
+@utility text-h4 {
+  font-family: var(--font-sora);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 28px;
+}
+
+
+/* ========================================
+   BODY
+   ======================================== */
+
+@utility text-body-lg {
+  font-family: var(--font-inter);
+  font-size: 18px;
+  line-height: 28px;
+}
+
+@utility text-body-md {
+  font-family: var(--font-inter);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@utility text-body-sm {
+  font-family: var(--font-inter);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+
+/* ========================================
+   LABELS
+   ======================================== */
+
+@utility text-label-button {
+  font-family: var(--font-inter);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@utility text-label-md {
+  font-family: var(--font-inter);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+
+/* ========================================
+   CAPTION
+   ======================================== */
+
+@utility text-caption {
+  font-family: var(--font-inter);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+
+/* ========================================
+   CODE
+   ======================================== */
+
+@utility text-code-tag {
+  font-family: var(--font-jetbrains);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.5px;
+}

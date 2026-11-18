@@ -1,0 +1,38 @@
+/* ========================================
+   BRAND GRADIENT
+   ======================================== */
+
+@utility gradient-bg {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-accent-tertiary) 0%,
+    var(--color-accent-primary) 47%,
+    var(--color-accent-secondary) 100%
+  );
+}
+
+@utility gradient-bg-subtle {
+  background-image: linear-gradient(
+    90deg,
+    rgb(244 114 182 / 0.25),
+    rgb(34 211 238 / 0.25)
+  );
+}
+
+
+/* ========================================
+   GRADIENT TEXT
+   ======================================== */
+
+@utility gradient-text {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-accent-tertiary) 0%,
+    var(--color-accent-primary) 47%,
+    var(--color-accent-secondary) 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
