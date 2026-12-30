@@ -10,13 +10,17 @@ const en: Dictionary = {
       'Portfolio of Juliane Rodrigues, UX/UI designer and front-end developer based in Porto Alegre, Brazil.',
   },
 
-  nav: {
+  nav: { 
     about: 'About me',
     whatIDo: 'What I Do',
     projects: 'Projects',
     contact: 'Contact',
     cta: 'Contact me',
     language: 'Language',
+    skipLink: 'Skip to content',
+    menu: 'Menu',
+    close: 'Close',
+    backToTop: 'Back to top',
   },
 
   hero: {

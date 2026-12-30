@@ -1,62 +1,38 @@
-/* ========================================
-   IMPORTS
-   ======================================== */
-
 @import "tailwindcss";
-
 @import "../styles/tokens.css";
 @import "../styles/typography.css";
-@import "../styles/utilities.css";
-
-
-/* ========================================
-   FONT FAMILY
-   ======================================== */
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
+:root {
+  --gradient-brand: linear-gradient(135deg, #f472b6 0%, #b85cf6 46.6%, #22d3ee 100%);
+  --gradient-brand-subtle: linear-gradient(135deg, rgb(244 114 182 / 0.25), rgb(34 211 238 / 0.25));
+}
 
-/* ========================================
-   BASE STYLES
-   ======================================== */
+@utility bg-brand { background-image: var(--gradient-brand); }
+@utility bg-brand-subtle { background-image: var(--gradient-brand-subtle); }
+@utility text-gradient {
+  background-image: var(--gradient-brand);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+@utility glass {
+  background-color: var(--color-bg-glass);
+  border: 1px solid var(--color-border-subtle);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+}
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    background-color: var(--color-bg-base);
-    color: var(--color-text-primary);
-    font-family: var(--font-inter);
-    -webkit-font-smoothing: antialiased;
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-border-focus);
-    outline-offset: 2px;
-  }
-
-
-  /* ======================================
-     REDUCED MOTION — ACESSIBILIDADE
-     ====================================== */
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
+  html { color-scheme: dark; }
+  body { background: var(--color-bg-base); color: var(--color-text-primary); font-family: var(--font-sans); }
+  :focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
   }
 }

@@ -27,6 +27,10 @@ export type Dictionary = {
     contact: string;
     cta: string;
     language: string;
+    skipLink: string;
+    menu: string;
+    close: string;
+    backToTop: string;
   };
   hero: {
     greeting: Rich;

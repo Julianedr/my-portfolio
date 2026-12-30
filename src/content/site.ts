@@ -2,6 +2,12 @@
 // Troque aqui e o site inteiro atualiza.
 
 export const site = {
+  nav: [
+  { id: 'about', key: 'about' },
+  { id: 'what-i-do', key: 'whatIDo' },
+  { id: 'projects', key: 'projects' },
+  { id: 'contact', key: 'contact' },
+],
   name: 'Juliane Rodrigues',
   email: 'julianedr04@gmail.com',
   whatsapp: {

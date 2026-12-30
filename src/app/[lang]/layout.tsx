@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Inter, JetBrains_Mono, Sora } from 'next/font/google';
+import { Topbar } from '@/components/layout/topbar';
+import LanguageSwitch from '@/components/ui/LanguageSwitch';
+import { site } from '@/content/site';
 import { getDictionary, hasLocale, locales } from '@/lib/i18n';
 import '../globals.css';
 
@@ -36,13 +39,33 @@ export default async function RootLayout({
 }: Props & { children: React.ReactNode }) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
+  const t = await getDictionary(lang);
 
   return (
     <html
       lang={lang === 'pt' ? 'pt-BR' : 'en'}
       className={`${sora.variable} ${inter.variable} ${jetbrains.variable}`}
+      data-scroll-behavior="smooth"
     >
-      <body>{children}</body>
+      <body className="antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-60 focus:rounded-full focus:bg-bg-elevated focus:px-4 focus:py-2 focus:text-sm"
+        >
+          {t.nav.skipLink}
+        </a>
+
+        <Topbar
+          t={t.nav}
+          languageSwitch={<LanguageSwitch current={lang} label={t.nav.language} />}
+        />
+
+        <main id="main">{children}</main>
+
+        <footer className="mx-auto max-w-content px-6 py-8 text-body-sm text-text-muted">
+          © 2026 {site.name}
+        </footer>
+      </body>
     </html>
   );
 }

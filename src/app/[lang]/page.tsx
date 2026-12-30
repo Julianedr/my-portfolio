@@ -1,11 +1,25 @@
 import { notFound } from 'next/navigation';
 import RichText from '@/components/RichText';
-import LanguageSwitch from '@/components/LanguageSwitch';
-import { site } from '@/content/site';
+import { ButtonLink } from '@/components/ui/button';
 import { getDictionary, hasLocale } from '@/lib/i18n';
 
-// Página inicial provisória (Fase 1): só prova que idioma, fontes e tokens funcionam.
-// As seções reais (Hero, About, What I do, Projects, Contact) entram nas próximas etapas.
+const container = 'mx-auto max-w-content px-6';
+
+// Esqueleto temporário das próximas seções.
+function SectionPlaceholder({ id, title }: { id: string; title: string }) {
+  return (
+    <section id={id} className="scroll-mt-28 py-24">
+      <div className={container}>
+        <div className="flex items-center gap-6">
+          <span aria-hidden className="h-px flex-1 bg-border-subtle" />
+          <h2 className="font-mono text-sm text-text-secondary">{title}</h2>
+          <span aria-hidden className="h-px flex-1 bg-border-subtle" />
+        </div>
+        <p className="mt-16 text-text-muted">Coming next</p>
+      </div>
+    </section>
+  );
+}
 
 export default async function Home({
   params,
@@ -18,32 +32,27 @@ export default async function Home({
 
   return (
     <>
-      <header className="mx-auto flex max-w-content items-center justify-between px-6 py-6">
-        <span className="text-h4">{site.name}</span>
-        <LanguageSwitch current={lang} label={t.nav.language} />
-      </header>
+      <section id="top" className="scroll-mt-28 pb-24 pt-32 md:pt-40">
+        <div className={container}>
+          <p className="text-h3">
+            <RichText value={t.hero.greeting} />
+          </p>
+          <p className="text-code-tag mt-4 inline-block rounded-sm border border-border-subtle bg-bg-glass px-3 py-2 text-text-secondary">
+            {t.hero.role}_
+          </p>
+          <h1 className="text-hero mt-6 max-w-3xl">
+            <RichText value={t.hero.title} />
+          </h1>
+          <ButtonLink href="#about" size="lg" className="mt-10">
+            {t.hero.moreAboutMe}
+          </ButtonLink>
+        </div>
+      </section>
 
-      <main className="mx-auto max-w-content px-6 pb-24 pt-16 md:pt-24">
-        <p className="text-h3">
-          <RichText value={t.hero.greeting} />
-        </p>
-        <p className="text-code-tag mt-4 inline-block rounded-sm border border-border-subtle bg-bg-glass px-3 py-2 text-text-secondary">
-          {t.hero.role}_
-        </p>
-        <h1 className="text-hero mt-6 max-w-3xl">
-          <RichText value={t.hero.title} />
-        </h1>
-        <a
-          href="#about"
-          className="gradient-bg text-label-button mt-10 inline-flex rounded-full px-6 py-3 text-text-on-accent transition-shadow hover:shadow-glow-violet"
-        >
-          {t.hero.moreAboutMe}
-        </a>
-      </main>
-
-      <footer className="mx-auto max-w-content px-6 py-8 text-body-sm text-text-muted">
-        © {new Date().getFullYear()} {site.name} · {t.footer.role} · {site.location[lang]}
-      </footer>
+      <SectionPlaceholder id="about" title={t.about.eyebrow} />
+      <SectionPlaceholder id="what-i-do" title={t.whatIDo.eyebrow} />
+      <SectionPlaceholder id="projects" title={t.projects.eyebrow} />
+      <SectionPlaceholder id="contact" title={t.nav.contact} />
     </>
   );
 }

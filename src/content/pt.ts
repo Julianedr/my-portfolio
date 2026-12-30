@@ -17,6 +17,10 @@ const pt: Dictionary = {
     contact: 'Contato',
     cta: 'Fale comigo',
     language: 'Idioma',
+    skipLink: 'Pular para o conteúdo',
+    menu: 'Menu',
+    close: 'Fechar',
+    backToTop: 'Voltar ao topo',
   },
 
   hero: {

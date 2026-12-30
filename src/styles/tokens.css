@@ -40,7 +40,7 @@
   --color-bg-base: var(--color-ink-900);
   --color-bg-surface: var(--color-ink-800);
   --color-bg-elevated: var(--color-ink-700);
-  --color-bg-glass: rgb(255 255 255 / 0.04);
+  --color-bg-glass: rgb(255 255 255 / 0.08);
   --color-bg-hover: rgb(255 255 255 / 0.08);
 
 
@@ -100,7 +100,8 @@
   --spacing-lg: 32px;
   --spacing-xl: 48px;
   --spacing-2xl: 64px;
-  --spacing-3xl: 180px;
+  --spacing-3xl: 96px;
+  --spacing-4xl: 180px;
 
 
   /* ========================================
@@ -120,9 +121,7 @@
   --container-content: 1080px;
 
 
-  /* ========================================
-     10. SHADOW — SOMBRAS
-     ======================================== */
+  /* SHADOW — SOMBRAS */
 
   --shadow-glow-violet: 0 0 32px rgb(184 92 246 / 0.45);
   --shadow-glow-violet-strong: 0 0 48px rgb(184 92 246 / 0.65);
@@ -130,9 +129,7 @@
   --shadow-card: 0 8px 24px rgb(0 0 0 / 0.4);
 
 
-  /* ========================================
-     11. BLUR — EFEITOS
-     ======================================== */
+  /* BLUR — EFEITOS */
 
-  --blur-glass: 20px;
+  --blur-glass: 8px;
 }
