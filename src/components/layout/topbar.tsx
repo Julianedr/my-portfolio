@@ -30,7 +30,7 @@ export function Topbar({ t, languageSwitch }: Props) {
       <div className="mx-auto max-w-1076px">
         <nav
           aria-label="Main"
-          className="glass backdrop-blur-[var(--blur-glass)] flex items-center justify-between gap-4 rounded-full px-4 py-3 sm:px-6"
+          className="glass backdrop-blur-(--blur-glass) flex items-center justify-between gap-4 rounded-full px-4 py-3 sm:px-6"
         >
           <a href="#top" aria-label={t.backToTop} className="flex items-center gap-2 rounded-full">
             <span aria-hidden className="size-3 rounded-full bg-brand" />
